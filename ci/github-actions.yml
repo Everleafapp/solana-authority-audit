@@ -1,0 +1,26 @@
+# CI for Solana Authority Audit. Stored here because the publishing token cannot write workflows:
+# copy it to .github/workflows/ci.yml to enable it. Tests use a mock RPC; no network.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
