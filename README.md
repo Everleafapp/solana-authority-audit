@@ -72,8 +72,10 @@ pass with `--against` go to the RPC, and without `--against` it makes no network
 
 ## Library
 
+Not on npm. From a checkout, after `npm run build`:
+
 ```ts
-import { Rpc, audit } from "@everleaf/solana-authority-audit";
+import { Rpc, audit } from "./dist/index.js";
 const report = await audit(new Rpc("https://api.mainnet-beta.solana.com"), "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v");
 ```
 
