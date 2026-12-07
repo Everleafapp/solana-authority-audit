@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+.DS_Store
+*.log
+# Never commit keys: keypair files are JSON arrays.
+*.keypair.json
+id.json
+.keys/
+.env
+.env.*
